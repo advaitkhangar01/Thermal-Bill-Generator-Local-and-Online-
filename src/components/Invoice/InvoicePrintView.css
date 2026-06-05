@@ -1,0 +1,213 @@
+/* Invoice Print Styles — 80mm thermal & A4 */
+
+.invoice-print-root {
+  width: 72mm;
+  max-width: 72mm;
+  margin: 0 auto;
+  padding: 4mm 3mm;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #000;
+  background: #fff;
+  line-height: 1.5;
+}
+
+.inv-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.inv-logo {
+  width: 40mm;
+  max-height: 20mm;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.inv-shop-name {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.inv-shop-detail {
+  font-size: 10px;
+  color: #333;
+}
+
+.inv-gstin {
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.inv-type-banner {
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-top: 1px dashed #000;
+  border-bottom: 1px dashed #000;
+  padding: 3px 0;
+  margin: 4px 0;
+}
+
+.inv-meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+
+.inv-meta-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.5px;
+}
+
+.inv-meta-value {
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.inv-customer {
+  margin: 4px 0;
+}
+
+.inv-customer-name {
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.inv-divider {
+  border-top: 1px dashed #000;
+  margin: 4px 0;
+}
+
+.inv-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.inv-items-table th {
+  font-size: 9px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #000;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.inv-items-table td {
+  padding: 2px 0;
+  vertical-align: top;
+}
+
+.inv-item-name { font-weight: 600; }
+.inv-item-unit { font-size: 8px; color: #666; }
+
+.inv-center { text-align: center; }
+.inv-right { text-align: right; }
+
+.inv-totals {
+  font-size: 10px;
+}
+
+.inv-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+}
+
+.inv-small {
+  font-size: 9px;
+  color: #444;
+}
+
+.inv-grand-total {
+  font-size: 13px;
+  font-weight: bold;
+  border-top: 1px solid #000;
+  padding-top: 3px;
+  margin-top: 2px;
+}
+
+.inv-words {
+  font-size: 9px;
+  color: #555;
+  font-style: italic;
+  text-align: center;
+  margin: 3px 0;
+}
+
+.inv-payment {
+  font-size: 10px;
+  margin: 2px 0;
+}
+
+.inv-notes {
+  font-size: 9px;
+  color: #555;
+  font-style: italic;
+}
+
+.inv-signature-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.inv-signature-box {
+  width: 45%;
+}
+
+.inv-signature-line {
+  border-top: 1px solid #000;
+  margin-bottom: 3px;
+  margin-top: 12px;
+}
+
+.inv-footer {
+  text-align: center;
+  font-size: 10px;
+  font-style: italic;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #000;
+}
+
+.print-only {
+  display: none !important;
+}
+
+/* Print media query */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  
+  .print-only,
+  .print-only * {
+    visibility: visible !important;
+  }
+  
+  .print-only {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: block !important;
+  }
+  
+  .invoice-print-root {
+    display: block !important;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
